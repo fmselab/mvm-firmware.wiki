@@ -5,6 +5,13 @@ These are event that are *currently* detected (this list will most likely change
 
 ## qtl_timelines
 
+sensors reading PS1 ... directly
+o2_concentration
+
+some env quantities like:
+env_pressure
+
+
 ## command_timeline
 
    command      | The test program sent a command on the serial line.
