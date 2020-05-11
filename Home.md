@@ -3,6 +3,9 @@ Welcome to the mvm-firmware wiki!
 "event" key: must be there, and point to one of te parsed log events.
 These are event that are *currently* detected (this list will most likely change):
 
+##qtl_timelines
+
+##command_timeline
 
    command      | The test program sent a command on the serial line.
                 | The event attributes vary: 't_command' contains
@@ -49,6 +52,8 @@ t_tick       : State machine ticks since test start
 GPIO bit events contain a t_value (a.k.a. "value") attribute, while
 t_pressure ("pressure") and t_temperature ("temperature") values are
 present where appropriate. The 'pv1' event value is stored in t_pv1 (or "pv1").
+
+## oracle_checks
 
 "before" and "after": you can have one of these only (just "before" will select the last event before the timestamp, just "after" will select the
 first event after the timestamp), or both (in that case you will get the
