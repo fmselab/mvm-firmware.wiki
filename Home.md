@@ -5,15 +5,15 @@
 <table>
 <tr><td><code>scenario_id</code></td><td>ID of the scenario from the unit test document. E.g. <b><code>NBC_001</code></b></td></tr>
 <tr><td><code>scenario_descr</code></td><td>Brief text describing the scenario. Possibly the same as in the unit test document.</td></tr>
-<tr><td>scenario_ref_req</code></td><td>Covered requirements from the Software Requirement Specification document (e.g. <code>PCV.1, PCV.2</code>).</td></tr>
-<tr><td>SerialTTY</code></td><td>File where the main Serial/UART I/O of the code will be redirected. Can be a TTY, a pseudo terminal, or a regular file (e.g. <code>scenario_nbc_001.out</code>).</td></tr>
-<tr><td>LogFile</code></td><td>File where extra, out-of-band messages will be written (e.g. <code>scenario_nbc_001.log</code>,</td></tr>
-<tr><td>debug_level</code></td><td>Verbosity level of the firmware debug logging (sent to the UART/TTY). Should be 4 or 5 for automated testing.</td></tr>
-<tr><td>ms_scale_factor</code></td><td>Scale factor for the master real-time clock to accelerate automatic tests.</td></tr>
-<tr><td>us_wait_per_tick</code></td><td>OS wait between state-machine ticks (in microseconds - minimum value).</td></tr>
-<tr><td>end_ms</code></td><td>Duration of the test in (scaled) milliseconds.</td></tr>
-<tr><td>end_tick</code></td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick<code> is reached, whichever comes first. <code>end_tick<code> prevents debugger runs from stopping too early.</td></tr>
-<tr><td>initial_battery_charge</code></td><td>Battery charge status at the start of the simulation (as percentage, 0.0-100.0).</td></tr>
+<tr><td><code>scenario_ref_req</code></td><td>Covered requirements from the Software Requirement Specification document (e.g. <code>PCV.1, PCV.2</code>).</td></tr>
+<tr><td><code>SerialTTY</code></td><td>File where the main Serial/UART I/O of the code will be redirected. Can be a TTY, a pseudo terminal, or a regular file (e.g. <code>scenario_nbc_001.out</code>).</td></tr>
+<tr><td><code>LogFile</code></td><td>File where extra, out-of-band messages will be written (e.g. <code>scenario_nbc_001.log</code>,</td></tr>
+<tr><td><code>debug_level</code></td><td>Verbosity level of the firmware debug logging (sent to the UART/TTY). Should be 4 or 5 for automated testing.</td></tr>
+<tr><td><code>ms_scale_factor</code></td><td>Scale factor for the master real-time clock to accelerate automatic tests.</td></tr>
+<tr><td><code>us_wait_per_tick</code></td><td>OS wait between state-machine ticks (in microseconds - minimum value).</td></tr>
+<tr><td><code>end_ms</code></td><td>Duration of the test in (scaled) milliseconds.</td></tr>
+<tr><td><code>end_tick</code></td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick</code> is reached, whichever comes first. <code>end_tick</code> prevents debugger runs from stopping too early.</td></tr>
+<tr><td><code>initial_battery_charge</code></td><td>Battery charge status at the start of the simulation (as percentage, 0.0-100.0).</td></tr>
 </table>
 
 ## qtl_timelines
