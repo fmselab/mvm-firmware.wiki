@@ -3,6 +3,7 @@ Welcome to the mvm-firmware wiki!
 "event" key: must be there, and point to one of te parsed log events.
 These are event that are *currently* detected (this list will most likely change):
 
+
    command      | The test program sent a command on the serial line.
                 | The event attributes vary: 't_command' contains
                 | the set or get command, 't_failed' is false if the
