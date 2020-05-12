@@ -194,9 +194,8 @@ An array of hashes with just two keys is expected to be found in this config blo
 ## oracle_checks
 This last blob describes a collection of automated tests to be performed on the resulting log files.
 
-
-
-* <code>event</code> key: must be there, and point to one of the parsed log events.
+<ul>
+<li> <code>event</code> key: must be there, and point to one of the parsed log events.
   These are the events that are <i>currently</i> detected (this list will most likely change):
   <table>
   <tr><td><b><code>command</code></b></td>
@@ -246,21 +245,19 @@ All events contain, if found in the log, three timestamps:
 <tr><td><code>t_ms</code>, also <code>ms</code></td><td>Milliseconds since test start - master time.</td></tr>
 <tr><td><code>t_tick</code></td><td>State machine ticks since test start.</td></tr>
 </table>
-
 GPIO bit events contain a <code>t_value</code> (can be accessed as <code>value</code> as well) attribute, while
 <code>t_pressure</code> (or <code>pressure</code>) and <code>t_temperature</code> (<code>temperature</code>) values are present where appropriate. The </code>pv1</code> event value is stored (somewhat inconsistently, just to remember it's a different type) in <code>t_pv1</code> (or <code>pv1</code>).
-
-* <b>Time specification.</b> Is achieved via the <code>before</code> and <code>after</code> attributes, assigned to the usual master clock values (milliseconds since simulation start). Only one of them can be present (just <code>before</code> will select the last event before the given timestamp, just <code>after</code> will select the first event after the given timestamp). If both are present, the first event in the required interval will be picked. If none are present, the first occurrence of <code>event</code> in the log will be chosen.
-
-* <b>Maximum/minimum values.</b> A <code>"min": "attribute_name"</code> or <code>"max": "attribute_name"</code>
+</li>
+<li><b>Time specification.</b> Is achieved via the <code>before</code> and <code>after</code> attributes, assigned to the usual master clock values (milliseconds since simulation start). Only one of them can be present (just <code>before</code> will select the last event before the given timestamp, just <code>after</code> will select the first event after the given timestamp). If both are present, the first event in the required interval will be picked. If none are present, the first occurrence of <code>event</code> in the log will be chosen.
+</li>
+<li><b>Maximum/minimum values.</b> A <code>"min": "attribute_name"</code> or <code>"max": "attribute_name</code>
   will select the event in the requested time interval where the value of <code>attribute_name</code> in the 
   requested <code>event</code> type is either lowest or highest. (Say, find the highest reading of PI2 ever: 
   <code>{ "event": "pi2", "max": "t_pressure" }</code>).
-
-* <b>Forbidden events.</b> If a <code>"never" : true</code> is added the test fails if the given event is found
-     in the log.
-
-* <b>Validation of attributes.</b> Once one occurrence of the desired <code>event</code> is selected via the above criteria, multiple checks can be done on the values of its attributes by adding an array of hashes under
+</li>
+<li><b>Forbidden events.</b> If a <code>"never" : true</code> is added the test fails if the given event is found anywhere in the log.
+</li>
+<li><b>Validation of attributes.</b> Once one occurrence of the desired <code>event</code> is selected via the above criteria, multiple checks can be done on the values of its attributes by adding an array of hashes under
 the <code>reqs</code> key. Each element in <code>reqs</code> should contain at least the <code>attr</code>
 key, defined to the name of the attribute to check. The test will fail if the attribute doesn't exist).
 Then one of the following validation tests can be made :
@@ -273,3 +270,5 @@ Then one of the following validation tests can be made :
   <tr><td><code>"andon": bitmask</code></td><td> <code>(named attribute & bitmask)</code> must be nonzero (can be used to test the alarm/warning bits).
   <tr><td><code>"andoff": bitmask</code></td><td><code>(named attribute & bitmask)</code> must be zero (can be used to test the alarm/warning bits).</td></tr>
 </table>
+</li>
+</ul>
