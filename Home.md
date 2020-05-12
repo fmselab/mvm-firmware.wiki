@@ -1,27 +1,74 @@
 # Structure of the (JSON|YAML) scenario description file.
 
 ## General, common attributes.
-
+There can, and in some cases should, be defined at the top level of the configuration object:
 <table>
 <tr><td><code>scenario_id</code></td><td>ID of the scenario from the unit test document. E.g. <b><code>NBC_001</code></b></td></tr>
 <tr><td><code>scenario_descr</code></td><td>Brief text describing the scenario. Possibly the same as in the unit test document.</td></tr>
 <tr><td><code>scenario_ref_req</code></td><td>Covered requirements from the Software Requirement Specification document (e.g. <code>PCV.1, PCV.2</code>).</td></tr>
 <tr><td><code>SerialTTY</code></td><td>File where the main Serial/UART I/O of the code will be redirected. Can be a TTY, a pseudo terminal, or a regular file (e.g. <code>scenario_nbc_001.out</code>).</td></tr>
+<tr><td><code>serial_port_timeout</td><td></td></tr>
 <tr><td><code>LogFile</code></td><td>File where extra, out-of-band messages will be written (e.g. <code>scenario_nbc_001.log</code>,</td></tr>
 <tr><td><code>debug_level</code></td><td>Verbosity level of the firmware debug logging (sent to the UART/TTY). Should be 4 or 5 for automated testing.</td></tr>
 <tr><td><code>ms_scale_factor</code></td><td>Scale factor for the master real-time clock to accelerate automatic tests.</td></tr>
 <tr><td><code>us_wait_per_tick</code></td><td>OS wait between state-machine ticks (in microseconds - minimum value).</td></tr>
 <tr><td><code>end_ms</code></td><td>Duration of the test in (scaled) milliseconds.</td></tr>
 <tr><td><code>end_tick</code></td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick</code> is reached, whichever comes first. <code>end_tick</code> prevents debugger runs from stopping too early.</td></tr>
+<tr><td><code>start_tick</code></td><td>Optional: set in case the state machine tick count should not start from zero.</td>
 <tr><td><code>initial_battery_charge</code></td><td>Battery charge status at the start of the simulation (as percentage, 0.0-100.0).</td></tr>
 </table>
 
 ## qtl_timelines
-This section describes a list of stimuli/waveforms that generate the state of all external sensors for a
-given successful operation or failure scenario. The complete and authoritative list of supported keys is found in the code. This page will be updated on a best effort basis.
+This section of the config file describes a list of stimuli/waveforms that generate the state of all external sensors for a given scenario (either successful operation or failure). The <code>qtl_timelines</code> is an array of hashes. Each hash <i>must</i> contain a <code>name</code> key, and a few more keys that determine the value and time variation of the named quantity. A list of possible <code>name</code> keys is found in the following table. The complete and authoritative list of supported keys is found in the code (look for any usage of the <code>FW_TEST_qtl_double</code> global object) - this page will be updated on a best effort basis.
+
+When <i>&lt;I2C device name&gt;</i> appears in the following table, this can be replaced by the name of one of these configured devices:
+<table>
+<tr><td><i>&lt;I2C device name&gt;</i></td><td>Device description</td></tr>
+<tr><td>PI1</td><td>Pressure transducer (TE Conn. MS5525DSO) for the patient-side Venturi flow-meter.</td></tr>
+<tr><td>PI2</td><td>Transducer (TE Conn. MS5525DSO) for the patient-side pressure sensor.</td></tr>
+<tr><td>PI3</td><td>Transducer (TE Conn. MS5525DSO) for main ventilation loop pressure sensor.</td></tr>
+<tr><td>MUX0</td><td>I2C Multiplexer (TI TCA9548A or equivalent).</td></tr>
+<tr><td>FLOW1</td><td>Sensirion SFM3019 flow sensor.</td></tr>
+<tr><td>ADC0</td><td>TI ADS1115 ADC (O<sup>2</sup> concentration and supply voltage readings).</td></tr>
+<tr><td>SUPER</td><td>Supervisor chip (if any).</td></tr>
+</table>
+
+When <i>&lt;GPIO register&gt;</i> appears in the following table, it can be replaced by the name of one of these
+configured registers:
+<table>
+<tr><td><i>&lt;GPIO register&gt;</i></td><td>register description</td></tr>
+<tr><td>PV1</td><td>Input valve opening. 16-bit unsigned integer. 0 is <i>closed</i>, 65535 is </i>fully open</i>.</td></tr>
+<tr><td>BREATHE</td><td>Signal sent to the supervisor when the input valve is opened or closed. Its usage is unknown. May go away with the supervisor.</td></tr>
+<tr><td>OUT_VALVE</td><td>Open/close state for the output valve. <code>true/1</code> is <i>closed</i> and <code>false/0</code> is <i>open</i>.</td></tr>
+<tr><td>BUZZER</td><td>Activates the warning buzzer when non-zero.</td></tr>
+<tr><td>ALARM_LED</td><td>Activates the (red ?) error LED when non-zero.</td></tr>
+<tr><td>ALARM_RELAY</td><td>Energizes the warning relay for the hospital alert system when non-zero.</td></tr>
+</table>
 
 <table>
 <tr><td><b>Key (<code>name</code> attribute)</b></td><td><b>Meaning</b></td></tr>
+<tr><td><code>env_temperature</code></td><td></td></tr>
+<tr><td><code>env_pressure</code></td><td></td></tr>
+<tr><td><code>input_line_pressure</code></td><td></td></tr>
+<tr><td><code>supervisor_pin</code></td><td></td></tr>
+<tr><td><code>o2_concentration</code></td><td></td></tr>
+<tr><td><code>patient_capacity</code></td><td></td></tr>
+<tr><td><code>wall_power</code></td><td></td></tr>
+<tr><td><code>charge_current</code></td><td></td></tr>
+<tr><td><code>discharge_current</code></td><td></td></tr>
+<tr><td><code>voltage_ref</code></td><td></td></tr>
+<tr><td><code>voltage_12v</code></td><td></td></tr>
+<tr><td><code>voltage_5v</code></td><td></td></tr>
+<tr><td><code><i>&lt;I2C device name&gt;</i>_temperature</code></td><td></td></tr>
+<tr><td><code><i>&lt;I2C device name&gt;</i>_enable</code></td><td></td></tr>
+<tr><td><code><i>&lt;I2C device name&gt;</i>_override</code></td><td></td></tr>
+<tr><td><code>in_flow_enable</code></td><td></td></tr>
+<tr><td><code>in_flow_override</code></td><td></td></tr>
+<tr><td><code>venturi_flow_enable</code></td><td></td></tr>
+<tr><td><code>venturi_flow_override</code></td><td></td></tr>
+<tr><td><code><i>&lt;GPIO register&gt;</i>_enable</code></td><td></td></tr>
+<tr><td><code><i>&lt;GPIO register&gt;</i>_override</code></td><td></td></tr>
+<tr><td><code></code></td><td></td></tr>
 </table>
 
 ## command_timeline
