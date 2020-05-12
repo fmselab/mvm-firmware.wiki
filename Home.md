@@ -29,14 +29,14 @@ The operation of the MVM firmware will quickly stop, and alarms will be generate
 simplified</i>, finite-difference model of the pressure and flow conditions inside and around the device was added (the 'pflow' model). These are the current global config parameters that affect the 'pflow' model:    
 <table>
 <tr><td><b>Conf attribute name</b></td><td><b>Default value</b></td><td><b>Description</b></td></tr>
-<tr><td><code>peep_setting</code></td><td>8 mH<sub>2</sub>O.</td><td>Setting of the outlet PEEP valve.</td></tr>
+<tr><td><code>peep_setting</code></td><td>8 cmH<sub>2</sub>O.</td><td>Setting of the outlet PEEP valve.</td></tr>
 <tr><td><code>overpressure_valve_setting</code></td><td>80 cmH<sub>2</sub>O.</td><td>Intervention threshold of the overpressure valve.</td></tr>
-<tr><td><code>pflow_capacity</code></td><td></td><td></td></tr>
-<tr><td><code>pflow_lung_k</code></td><td></td><td></td></tr>
-<tr><td><code>pflow_lung_max_capacity</code></td><td></td><td></td></tr>
-<tr><td><code>pflow_in_valve_resistance</code></td><td></td><td></td></tr>
-<tr><td><code>pflow_out_valve_resistance</code></td><td></td><td></td></tr>
-<tr><td><code>pflow_mouth_resistance</code></td><td></td></tr>
+<tr><td><code>pflow_capacity</code></td><td>3 liters (for no researched reason - may change).</td><td>Total base volume of the fluid system - including the patient lungs but exclusing their expansion capacity.</td></tr>
+<tr><td><code>pflow_lung_k</code></td><td>1/50 (for no researched reason - may change).</td><td>Linear elastic constant for the forced patient lung expansion (not used if <code>patient_capacity</code> is set generate autonomous breathing, see below).</td></tr>
+<tr><td><code>pflow_lung_max_capacity</code></td><td>0.6 liters.</td><td>Maximum additional volume or the forced patient lung expansion (not used if <code>patient_capacity</code> is set generate autonomous breathing, see below).</td></tr>
+<tr><td><code>pflow_in_valve_resistance</code></td><td>0.6 cmH<sub>2</sub>O/gas moles - (empirical value - may change)</td><td>Transmission line resistance at the input valve.</td></tr>
+<tr><td><code>pflow_out_valve_resistance</code></td><td>0.003 cmH<sub>2</sub>O/gas moles - (empirical value - may change)</td><td>Transmission line resistance at the output valves (including relief and overpressure).</td></tr>
+<tr><td><code>pflow_mouth_resistance</code></td><td>1. cmH<sub>2</sub>O/gas moles - (empirical value - may change)</td><td>Transmission line resistance at the patient mask.</td></tr>
 </table>
 
 ## qtl_timelines
