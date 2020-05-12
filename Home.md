@@ -231,6 +231,8 @@ This last blob describes a collection of automated tests to be performed on the 
       <td>Alarm relay state change. See <code>value</code> attribute.</td></tr>
   <tr><td><b><code>pv1</code></b></td>
       <td>Input valve opening change. See <code>pv1</code> attribute.</td></tr>
+  <tr><td><b><code>flow1</code></b></td>
+      <td>Input flow measurement. Value in <code>flow</code> attribute.</td></tr>
   <tr><td><b><code>pi3</code></b></td>
       <td>The 'loop' pressure sensor was read. See <code>pressure</code> attribute.</td></tr>
   <tr><td><b><code>pi2</code></b></td>
@@ -263,11 +265,21 @@ Then one of the following validation tests can be made :
 <table>
   <tr><td><code>"eq": value</code></td><td>Test for attribute value equality.</td></tr>
   <tr><td><code>"tolerance" : value</code></td><td>(optional). If this attribute is present the test will be for
-                  <code>named attribute == value ± tolerance</code>.</td></tr>
+                  <code>named attribute == value &plusmn; tolerance</code>.</td></tr>
   <tr><td><code>"ge": value</code></td><td>The named attribute value must be greater or equal to <code>value</code>.</td></tr>
   <tr><td><code>"ge"/"le": value</code></td><td>The named attribute value must be less or equal to <code>value</code>.</td></tr>
   <tr><td><code>"andon": bitmask</code></td><td> <code>(named attribute & bitmask)</code> must be nonzero (can be used to test the alarm/warning bits).
   <tr><td><code>"andoff": bitmask</code></td><td><code>(named attribute & bitmask)</code> must be zero (can be used to test the alarm/warning bits).</td></tr>
 </table>
 </li>
+<li><b>Example:</b><br />
+Translation of the following snippet into carbon-based unit language: check that at the 9 second time mark the output valve was open (0/false). Chech that after the first 2 seconds of setup the alarm buzzer was never triggered. Check that the maximum patient pressure reading (PI2) between 2 and 90 seconds was less that 45 cmH<sub>2</sub>O. Last, check that the first input flow measurement 30 seconds into the test run was at 3.5 &plusmn; 0.3 liters/minute.
+<pre>
+"oracle_checks": [
+  { "event": "out_valve", "before": 9000, "reqs":[{ "attr":"value", "eq": 0 }] },
+  { "event": "buzzer", "after": 2000, "never":true },
+  { "event": "pi2", "after": 2000, "before": 90000, "max": "pressure", "reqs": [{ "attr":"pressure", "le": 45 }]},
+  { "event": "flow1", "after": 30000, "reqs": [{ "attr":"flow", "eq": 3.5, "tolerance": 0.3 }]}
+ ]
+</pre></li>
 </ul>
