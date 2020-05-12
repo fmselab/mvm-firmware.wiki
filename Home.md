@@ -42,19 +42,19 @@ simplified</i>, finite-difference model of the pressure and flow conditions insi
 ## qtl_timelines
 This section of the config file describes a list of stimuli/waveforms that generate the state of all external sensors for a given scenario (either successful operation or failure). The <code>qtl_timelines</code> is an array of hashes. Each hash <i>must</i> contain a <code>name</code> key, and a few more keys that determine the value and time variation of the named quantity (see below). A list of possible <code>name</code> keys is found in the following table. The complete and authoritative list of supported keys is found in the code (look for any usage of the <code>FW_TEST_qtl_double</code> global object) - this page will be updated on a best effort basis.
 
-When <i>&lt;I2C device name&gt;</i> appears in the following table, this can be replaced by the name of one of these configured devices:
+When <i>&lt;I<sup>2</sup>C&nbsp;device&nbsp;name&gt;</i> appears in the following table, this can be replaced by the name of one of these configured devices:
 <table>
-<tr><td><i>&lt;I2C&nbsp;device&nbsp;name&gt;</i></td><td>Device description</td></tr>
+<tr><td><i>&lt;I<sup>2</sup>C&nbsp;device&nbsp;name&gt;</i></td><td>Device description</td></tr>
 <tr><td>PI1</td><td>Pressure transducer (TE Conn. MS5525DSO) for the patient-side Venturi flow-meter.</td></tr>
 <tr><td>PI2</td><td>Transducer (TE Conn. MS5525DSO) for the patient-side pressure sensor.</td></tr>
 <tr><td>PI3</td><td>Transducer (TE Conn. MS5525DSO) for main ventilation loop pressure sensor.</td></tr>
-<tr><td>MUX0</td><td>I2C Multiplexer (TI TCA9548A or equivalent).</td></tr>
+<tr><td>MUX0</td><td>I<sup>2</sup>C Multiplexer (TI TCA9548A or equivalent).</td></tr>
 <tr><td>FLOW1</td><td>Sensirion SFM3019 flow sensor.</td></tr>
 <tr><td>ADC0</td><td>TI ADS1115 ADC (O<sup>2</sup> concentration and supply voltage readings).</td></tr>
 <tr><td>SUPER</td><td>Supervisor chip (if any).</td></tr>
 </table>
 
-When <i>&lt;GPIO register&gt;</i> appears in the following table, it can be replaced by the name of one of these
+When <i>&lt;GPIO&nbsp;register&gt;</i> appears in the following table, it can be replaced by the name of one of these
 configured registers:
 <table>
 <tr><td><i>&lt;GPIO&nbsp;register&gt;</i></td><td>register description</td></tr>
@@ -70,7 +70,7 @@ Note: all values are currently interpreted as double-precision floats (template 
 instantiated but it wasn't deemed worth for this case). 
 <table>
 <tr><td><b>Key (<code>name</code> attribute)</b></td><td><b>Meaning</b></td></tr>
-<tr><td><code>env_temperature</code></td><td>Environment temperature, expressed in degrees Celsius. Will also be used when no more-specific temperatures are provided for I2C devices, see below.</td></tr>
+<tr><td><code>env_temperature</code></td><td>Environment temperature, expressed in degrees Celsius. Will also be used when no more-specific temperatures are provided for I<sup>2</sup>C devices, see below.</td></tr>
 <tr><td><code>env_pressure</code></td><td>Environment pressure, expressed in cmH<sub>2</sub>O (standard pressure at sea level is 1034 cmH<sub>2</sub>O).</td></tr>
 <tr><td><code>input_line_pressure</code></td><td>Pressure of the input gas line, expressed in cmH<sub>2</sub>O. Note: an alarm is triggered if this value falls below 3000.</td></tr>
 <tr><td><code>supervisor_pin</code></td><td>Input line pressure as read by the supervisor. Defaults to <code>input_line_pressure</code> if it's not specified.</td></tr>
@@ -82,15 +82,15 @@ instantiated but it wasn't deemed worth for this case).
 <tr><td><code>voltage_ref</code></td><td>Actual value of the 2.5 V voltage reference used to measure the other supply voltages. Note: alarms will be triggered if this fluctuates too much.</td></tr>
 <tr><td><code>voltage_12v</code></td><td>Actual voltage on the 12V supply rail.</td></tr>
 <tr><td><code>voltage_5v</code></td><td>Actual voltage on the 5V supply rail.</td></tr>
-<tr><td><code><i>&lt;I2C device name&gt;</i>_temperature</code></td><td>Local temperature (C) at the given I<sup>2</sup>C device. <code>env_temperature</code> will be used if this value is missing.</td></tr>
-<tr><td><code><i>&lt;I2C device name&gt;</i>_enable</code></td><td>Value interpreted as a boolean. When defined and zero, the selected I<sup>2</sup>C device will stop responding/disappear/"break".</td></tr>
-<tr><td><code><i>&lt;I2C device name&gt;</i>_override</code></td><td>Force a pressure reading (in cmH<sub>2</sub>O) for the given I<sup>2</sup>C <i>pressure sensor</i> (undefined for other devices). This allows to specify values outside the 'pflow' model (see above).</td></tr>
+<tr><td><code><i>&lt;I<sup>2</sup>C&nbsp;device&nbsp;name&gt;</i>_temperature</code></td><td>Local temperature (C) at the given I<sup>2</sup>C device. <code>env_temperature</code> will be used if this value is missing.</td></tr>
+<tr><td><code><i>&lt;I<sup>2</sup>C&nbsp;device&nbsp;name&gt;</i>_enable</code></td><td>Value interpreted as a boolean. When defined and zero, the selected I<sup>2</sup>C device will stop responding/disappear/"break".</td></tr>
+<tr><td><code><i>&lt;I<sup>2</sup>C&nbsp;device&nbsp;name&gt;</i>_override</code></td><td>Force a pressure reading (in cmH<sub>2</sub>O) for the given I<sup>2</sup>C <i>pressure sensor</i> (undefined for other devices). This allows to specify values outside the 'pflow' model (see above).</td></tr>
 <tr><td><code>in_flow_enable</code></td><td>Value interpreted as a boolean. When defined and zero, the input gas flow meter will stop responding/disappear/"break".</td></tr>
 <tr><td><code>in_flow_override</code></td><td>Force a flow reading (in liters/minute) for the input flow meter. This allows to specify flow values outside the 'pflow' model (see above).</td></tr>
 <tr><td><code>venturi_flow_enable</code></td><td>Value interpreted as a boolean. When defined and zero, the venturi gas flow meter will stop responding/disappear/"break", with similar effects as <code>PI1_enable</code>.</td></tr>
 <tr><td><code>venturi_flow_override</code></td><td>Force a flow reading (in liters/minute) for the Venturi flow meter on the patient mask. This allows to specify flow values outside the 'pflow' model (see above).</td></tr>
-<tr><td><code><i>&lt;GPIO register&gt;</i>_enable</code></td><td>Value interpreted as a boolean. When defined and zero, changing the specified GPIO register will have no effect.</td></tr>
-<tr><td><code><i>&lt;GPIO register&gt;</i>_override</code></td><td>Force definition of the given GPIO register (LED pulled on, output valve stuck open or close, etc.).</td></tr>
+<tr><td><code><i>&lt;GPIO&nbsp;register&gt;</i>_enable</code></td><td>Value interpreted as a boolean. When defined and zero, changing the specified GPIO register will have no effect.</td></tr>
+<tr><td><code><i>&lt;GPIO&nbsp;register&gt;</i>_override</code></td><td>Force definition of the given GPIO register (LED pulled on, output valve stuck open or close, etc.).</td></tr>
 </table>
 
 ### qtl timeline waveform definition.
