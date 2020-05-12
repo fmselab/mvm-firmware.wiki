@@ -1,36 +1,36 @@
 # Structure of the (JSON|YAML) scenario description file.
 
 ## General, common attributes.
-There can, and in some cases should, be defined at the top level of the configuration object:
+These can, and in some cases should, be defined at the top level of the configuration object:
 <table>
 <tr><td><b>Conf attribute name</b></td><td><b>Default value</b><td><b>Description</b></td></tr>
-<tr><td><code>scenario_id</code></td><td></td><td>ID of the scenario from the unit test document. E.g. <b><code>NBC_001</code></b></td></tr>
-<tr><td><code>scenario_descr</code></td><td></td><td>Brief text describing the scenario. Possibly the same as in the unit test document.</td></tr>
-<tr><td><code>scenario_ref_req</code></td><td></td><td>Covered requirements from the Software Requirement Specification document (e.g. <code>PCV.1, PCV.2</code>).</td></tr>
-<tr><td><code>SerialTTY</code></td><td></td><td>File where the main Serial/UART I/O of the code will be redirected. Can be a TTY, a pseudo terminal, or a regular file (e.g. <code>scenario_nbc_001.out</code>).</td></tr>
-<tr><td><code>serial_port_timeout</code></td><td></td><td></td></tr>
-<tr><td><code>LogFile</code></td><td></td><td>File where extra, out-of-band messages will be written (e.g. <code>scenario_nbc_001.log</code>,</td></tr>
-<tr><td><code>debug_level</code></td><td></td><td>Verbosity level of the firmware debug logging (sent to the UART/TTY). Should be 4 or 5 for automated testing.</td></tr>
-<tr><td><code>ms_scale_factor</code></td><td></td><td>Scale factor for the master real-time clock to accelerate automatic tests.</td></tr>
-<tr><td><code>us_wait_per_tick</code></td><td></td><td>OS wait between state-machine ticks (in microseconds - minimum value).</td></tr>
-<tr><td><code>end_ms</code></td><td></td><td>Duration of the test in (scaled) milliseconds.</td></tr>
-<tr><td><code>end_tick</code></td><td></td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick</code> is reached, whichever comes first. <code>end_tick</code> prevents debugger runs from stopping too early.</td></tr>
-<tr><td><code>start_tick</code></td><td></td><td>Optional: set in case the state machine tick count should not start from zero.</td>
-<tr><td><code>initial_battery_charge</code></td><td></td><td>Battery charge status at the start of the simulation (as percentage, 0.0-100.0).</td></tr>
-<tr><td><code>PV1_init</code></td><td></td><td>State of the input valve at start of simulation. 0 is closed, 65535 is fully open. Default value: 0.</td></tr>
-<tr><td><code>GPIO_init</code></td><td></td><td></td></tr>
-<tr><td><code>peep_setting</code></td><td></td><td></td></tr>
-<tr><td><code>overpressure_valve_setting</code></td><td></td><td></td></tr>
-<tr><td><code>venturi_flow_at_1_psi_drop</code></td><td></td><td></td></tr>
-<tr><td><code>o2_sensor_calib_q</code></td><td></td><td>Angular coefficient (sic) of the O<sup>2</sup> sensor calibration line.</td></tr>
-<tr><td><code>o2_sensor_calib_m</code></td><td></td><td>Intercept (sic) of the O<sup>2</sup> sensor calibration line.</td></tr>
-<tr><td><code>PI[1-3]_prom</code></td><td></td><td></td></tr>
+<tr><td><code>scenario_id</code></td><td>Empty string. (Scenario verification will fail if missing).</td><td>ID of the scenario from the unit test document. E.g. <b><code>NBC_001</code></b></td></tr>
+<tr><td><code>scenario_descr</code></td><td>Empty string.</td><td>Brief text describing the scenario. Possibly the same as in the unit test document.</td></tr>
+<tr><td><code>scenario_ref_req</code></td><td>Empty string.</td><td>Covered requirements from the Software Requirement Specification document (e.g. <code>PCV.1, PCV.2</code>).</td></tr>
+<tr><td><code>SerialTTY</code></td><td>No default - must be specified.</td><td>File where the main Serial/UART I/O of the code will be redirected. Can be a TTY, a pseudo terminal, or a regular file (e.g. <code>scenario_nbc_001.out</code>).</td></tr>
+<tr><td><code>serial_port_timeout</code></td><td>Zero (= don't wait if no data is available)</td><td>Poll timeout (in milliseconds) that will be spent (on POSIX systems) waiting for serial line activity.</td></tr>
+<tr><td><code>LogFile</code></td><td>Empty string. (File will not be written).</td><td>File where extra, out-of-band messages will be written (e.g. <code>scenario_nbc_001.log</code>,</td></tr>
+<tr><td><code>debug_level</code></td><td>Zero (no debug messages - clean TTY communication with the GUI)</td><td>Verbosity level of the firmware debug logging (sent to the UART/TTY). Should be 4 or 5 for automated scenario testing.</td></tr>
+<tr><td><code>ms_scale_factor</code></td><td>1. (Execution in real time)</td><td>Scale factor for the master real-time clock to accelerate automatic tests.</td></tr>
+<tr><td><code>us_wait_per_tick</code></td><td>1000.</td><td>OS wait between state-machine ticks (in microseconds - minimum value). Will be scaled by <code>ms_scale_factor</code>.</td></tr>
+<tr><td><code>end_ms</code></td><td>No default (will stop after 1000000 ticks).</td><td>Duration of the test in (scaled) milliseconds.</td></tr>
+<tr><td><code>end_tick</code></td><td>1000000. (One million).</td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick</code> is reached, whichever comes first. <code>end_tick</code> prevents debugger runs from stopping too early.</td></tr>
+<tr><td><code>start_tick</code></td><td>Zero.</td><td>Optional: set in case the state machine tick count should not start from zero.</td>
+<tr><td><code>initial_battery_charge</code></td><td>100 &perc;.</td><td>Battery charge status at the start of the simulation (as percentage, 0.0-100.0).</td></tr>
+<tr><td><code>PV1_init</code></td><td>Zero (valve closed).</td><td>State of the input valve at start of simulation. 0 is closed, 65535 is fully open.</td></tr>
+<tr><td><code>GPIO_init</code></td><td>Zero (all bits are off).</td><td>Bitmask of the GPIO register at the start of simulation. Bit definition is (MSB to LSB): |ALARM_RELAY|ALARM_LED|BUZZER|OUT_VALVE|BREATHE|.</td></tr>
+<tr><td><code>venturi_flow_at_1_psi_drop</code></td><td>33.7</td><td>Simplified linear calibration of the Venturi tube. This is fed into the 'Custom' calibration used in the firmware and used to generate the readings. This represents the first-order approximation of the flow in liters/minute that generates a 1 PSI drop across the tube.</td></tr>
+<tr><td><code>o2_sensor_calib_q</code></td><td>0.00452689</td><td>Angular coefficient (sic) of the O<sup>2</sup> sensor linear calibration.</td></tr>
+<tr><td><code>o2_sensor_calib_m</code></td><td>-1.63</td><td>Intercept (sic) of the O<sup>2</sup> sensor linear calibration.</td></tr>
+<tr><td><code>PI[1-3]_prom</code></td><td>Datasheet reference values: 0xbac0, 0x8e32, 0x9a31, 0x9dc9, 0x7353, 0x749e, 0x559d, CRC.</td><td>Array of values containing the factory calibration of the TE MS5525DSO devices.</td></tr>
 </table>
 
 The operation of the MVM firmware will quickly stop, and alarms will be generated, if the values of external sensor fall out of acceptable and self-consistent ranges. To facilitate the establishment of "normal operation" conditions, (over which anomalies and failures can be triggered or superimposed) and also the simulation of adverse environmental conditions (temperature shifts affecting the sensor interval corrections, environmental pressure shifts, overheating, etc.) that may turn useful for regression testing, an <i>extremely crude and
 simplified</i>, finite-difference model of the pressure and flow conditions inside and around the device was added (the 'pflow' model). These are the current global config parameters that affect the 'pflow' model:    
 <table>
 <tr><td><b>Conf attribute name</b></td><td><b>Default value</b></td><td><b>Description</b></td></tr>
+<tr><td><code>peep_setting</code></td><td>8 mH<sub>2</sub>O.</td><td>Setting of the outlet PEEP valve.</td></tr>
+<tr><td><code>overpressure_valve_setting</code></td><td>80 cmH<sub>2</sub>O.</td><td>Intervention threshold of the overpressure valve.</td></tr>
 <tr><td><code>pflow_capacity</code></td><td></td><td></td></tr>
 <tr><td><code>pflow_lung_k</code></td><td></td><td></td></tr>
 <tr><td><code>pflow_lung_max_capacity</code></td><td></td><td></td></tr>
