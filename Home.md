@@ -195,8 +195,7 @@ An array of hashes with just two keys is expected to be found in this config blo
 This last blob describes a collection of automated tests to be performed on the resulting log files.
 
 <ul>
-<li> <code>event</code> key: must be there, and point to one of the parsed log events.
-  These are the events that are <i>currently</i> detected (this list will most likely change):
+<li><b>Event selection.</b> The <code>event</code> key must be present, and point to one of the parsed log event types. The events that are <i>currently</i> detected by the 'oracle' Ruby scripts are as follows (this list will most likely change):
   <table>
   <tr><td><b><code>command</code></b></td>
       <td>The test program sent a command on the serial line.
