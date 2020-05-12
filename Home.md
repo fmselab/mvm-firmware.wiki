@@ -178,7 +178,7 @@ instantiated but it wasn't deemed worth for this case).
   }
 </pre>
 ## command_timeline
-An array of hashes with just two keys is expected to be found in this config blob. <code>t</code> is the time (expressed in milliseconds since simulation start - master time) when command <code>c</code> is sent to the MVM firmware via the UART/Serial link. Much faster shown that said:  
+An array of hashes with just two keys is expected to be found in this config blob. <code>t</code> is the time (expressed in milliseconds since simulation start - master time) when command <code>c</code> is sent to the MVM firmware via the UART/Serial link. Much faster shown than said:  
 <pre>
  "command_timeline": [
   { "t": 1000, "c": "set rate 12" },
@@ -247,38 +247,30 @@ All events contain, if found in the log, three timestamps:
 <tr><td><code>t_tick</code></td><td>State machine ticks since test start.</td></tr>
 </table>
 
-GPIO bit events contain a t_value (a.k.a. "value") attribute, while
-t_pressure ("pressure") and t_temperature ("temperature") values are
-present where appropriate. The 'pv1' event value is stored in t_pv1 (or "pv1").
+GPIO bit events contain a <code>t_value</code> (can be accessed as <code>value</code> as well) attribute, while
+<code>t_pressure</code> (or <code>pressure</code>) and <code>t_temperature</code> (<code>temperature</code>) values are present where appropriate. The </code>pv1</code> event value is stored (somewhat inconsistently, just to remember it's a different type) in <code>t_pv1</code> (or <code>pv1</code>).
 
+* <b>Time specification.</b> Is achieved via the <code>before</code> and <code>after</code> attributes, assigned to the usual master clock values (milliseconds since simulation start). Only one of them can be present (just <code>before</code> will select the last event before the given timestamp, just <code>after</code> will select the first event after the given timestamp). If both are present, the first event in the required interval will be picked. If none are present, the first occurrence of <code>event</code> in the log will be chosen.
 
-* time specification: "before" and "after": you can have one of these only (just "before" will select the last event before the timestamp, just "after" will select the
-first event after the timestamp), or both (in that case you will get the
-first event in the required interval), or  none (you'll get the first
-event in the log.
+* <b>Maximum/minimum values.</b> A <code>"min": "attribute_name"</code> or <code>"max": "attribute_name"</code>
+  will select the event in the requested time interval where the value of <code>attribute_name</code> in the 
+  requested <code>event</code> type is either lowest or highest. (Say, find the highest reading of PI2 ever: 
+  <code>{ "event": "pi2", "max": "t_pressure" }</code>).
 
-If you add a "min": "attribute_name" or "max": "attribute_name"
-you will select the event in the requested time interval where the
-value of "attribute_name" is either lowest or hightest. (Say, find the
-highest reading of PS1 ever: { "event": "ps1", "max": "t_pressure" }).
+* <b>Forbidden events.</b> If a <code>"never" : true</code> is added the test fails if the given event is found
+     in the log.
 
-If you add a "never" : true, the test fails if the given event is found
-in the log.
-
-Once -one- event is selected with the above criteria, multiple
-checks can be done on the values of its attributes.
-Each object in 'reqs' should contain at least "attr": "attribute_name"
-(the attribute to check - test will fail if it doesn't exist),
-then either:
-
-  "eq": value - test for equality.
-  If "tolerance" : value is added (optional) the test will be for
-                  attribute_name == value ± tolerance.
-
-  "ge"/"le": value: greather or equal/less or equal to value
-
-  "andon": bitmask. (value & bitmask) is nonzero (can be used to test the
-                    alarm/warning bits).
-
-  "andoff": bitmask. (value & bitmask) is zero.
+* <b>Validation of attributes.</b> Once one occurrence of the desired <code>event</code> is selected via the above criteria, multiple checks can be done on the values of its attributes by adding an array of hashes under
+the <code>reqs</code> key. Each element in <code>reqs</code> should contain at least the <code>attr</code>
+key, defined to the name of the attribute to check. The test will fail if the attribute doesn't exist).
+Then one of the following validation tests can be made :
+<table>
+  <tr><td><code>"eq": value</code></td><td>test for attribute value equality</td></tr>
+  <tr><td><code>"tolerance" : value</code></td><td>(optional). If this attribute is present the test will be for
+                  <code>named attribute == value ± tolerance</code>.</td></tr>
+  <tr><td><code>"ge": value</code></td><td>The named attribute value must be greater or equal to <code>value</code>.</td></tr>
+  <tr><td><code>"ge"/"le": value</code></td><td>The named attribute value must be less or equal to <code>value</code>.</td></tr>
+  <tr><td><code>"andon": bitmask</code></td><td> <code>(named attribute & bitmask)</code> must be nonzero (can be used to test the alarm/warning bits).
+  <tr><td><code>"andoff": bitmask</code></td><td><code>(named attribute & bitmask)</code> must be zero (can be used to test the alarm/warning bits).</td></tr>
+</table>
 
