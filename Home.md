@@ -126,8 +126,8 @@ instantiated but it wasn't deemed worth for this case).
      be valid for the length of the composed waveforms (<code>end</code> is ignored), and can be repeated
      if desired.
 
-###Examples:
-1. Constant values
+### Examples:
+1. Constant values.<br />
    Wall power is always connected, except from second 3 to 8 when it's off (lower <code>depth</code> takes precedence):
 <pre>
   { "depth": 90, "name": "wall_power",
@@ -139,7 +139,7 @@ instantiated but it wasn't deemed worth for this case).
     "value": 1
   }
 </pre>
-2. Expressions
+2. Expressions.<br />
    Sinusoidal 50 Hz modulation on the 5V supply line:
 <pre>
   { "depth": 100, "name": "voltage_5v",
@@ -147,8 +147,8 @@ instantiated but it wasn't deemed worth for this case).
     "expr": "5. + 0.1*sin(t/20*2*pi)", "repeat": true
   }
 </pre>
-3. Composition
-   respiratory cycle:
+3. Composition.<br />
+   Tentative respiratory cycle:
 <pre>
   { "depth": 100, "name": "breathe_p1",
     "start": 0, "end": 3000,
@@ -178,6 +178,18 @@ instantiated but it wasn't deemed worth for this case).
   }
 </pre>
 ## command_timeline
+An array of hashes with just two keys is expected to be found in this config blob. <code>t</code> is the time (expressed in milliseconds since simulation start - master time) when command <code>c</code> is sent to the MVM firmware via the UART/Serial link. Much faster shown that said:  
+<pre>
+ "command_timeline": [
+  { "t": 1000, "c": "set rate 12" },
+  { "t": 1010, "c": "set ratio 0.6666666666666666" },
+  { "t": 1020, "c": "set ptarget 14.709975" },
+  { "t": 1030, "c": "set pcv_trigger_enable 1" },
+  { "t": 1040, "c": "set pcv_trigger 4.903325" },
+  { "t": 1050, "c": "set assist_trigger 1.0" },
+  { "t": 1060, "c": "set assist_flow_min 30.0" }
+ ]
+</pre>
 
 ## oracle_checks
 This last blob describes a collection of automated tests to be performed on the resulting log files.
