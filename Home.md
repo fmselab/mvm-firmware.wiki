@@ -23,7 +23,7 @@ This section of the config file describes a list of stimuli/waveforms that gener
 
 When <i>&lt;I2C device name&gt;</i> appears in the following table, this can be replaced by the name of one of these configured devices:
 <table>
-<tr><td><i>&lt;I2C device name&gt;</i></td><td>Device description</td></tr>
+<tr><td><i>&lt;I2C&nbsp;device&nbsp;name&gt;</i></td><td>Device description</td></tr>
 <tr><td>PI1</td><td>Pressure transducer (TE Conn. MS5525DSO) for the patient-side Venturi flow-meter.</td></tr>
 <tr><td>PI2</td><td>Transducer (TE Conn. MS5525DSO) for the patient-side pressure sensor.</td></tr>
 <tr><td>PI3</td><td>Transducer (TE Conn. MS5525DSO) for main ventilation loop pressure sensor.</td></tr>
@@ -36,7 +36,7 @@ When <i>&lt;I2C device name&gt;</i> appears in the following table, this can be 
 When <i>&lt;GPIO register&gt;</i> appears in the following table, it can be replaced by the name of one of these
 configured registers:
 <table>
-<tr><td><i>&lt;GPIO register&gt;</i></td><td>register description</td></tr>
+<tr><td><i>&lt;GPIO&nbsp;register&gt;</i></td><td>register description</td></tr>
 <tr><td>PV1</td><td>Input valve opening. 16-bit unsigned integer. 0 is <i>closed</i>, 65535 is </i>fully open</i>.</td></tr>
 <tr><td>BREATHE</td><td>Signal sent to the supervisor when the input valve is opened or closed. Its usage is unknown. May go away with the supervisor.</td></tr>
 <tr><td>OUT_VALVE</td><td>Open/close state for the output valve. <code>true/1</code> is <i>closed</i> and <code>false/0</code> is <i>open</i>.</td></tr>
