@@ -1,11 +1,3 @@
-<style>
-@-moz-document domain("github.com") {
-  .markdown-body table th, .markdown-body table td {
-    word-break: break-all;
-  }
-}
-</style>
-
 # Structure of the (JSON|YAML) scenario description file.
 
 ## General, common attributes.
