@@ -3,6 +3,7 @@
 ## General, common attributes.
 There can, and in some cases should, be defined at the top level of the configuration object:
 <table>
+<tr><td><b>Conf attribute name</b></td><td><b>Description</b></td></tr>
 <tr><td><code>scenario_id</code></td><td>ID of the scenario from the unit test document. E.g. <b><code>NBC_001</code></b></td></tr>
 <tr><td><code>scenario_descr</code></td><td>Brief text describing the scenario. Possibly the same as in the unit test document.</td></tr>
 <tr><td><code>scenario_ref_req</code></td><td>Covered requirements from the Software Requirement Specification document (e.g. <code>PCV.1, PCV.2</code>).</td></tr>
@@ -16,6 +17,22 @@ There can, and in some cases should, be defined at the top level of the configur
 <tr><td><code>end_tick</code></td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick</code> is reached, whichever comes first. <code>end_tick</code> prevents debugger runs from stopping too early.</td></tr>
 <tr><td><code>start_tick</code></td><td>Optional: set in case the state machine tick count should not start from zero.</td>
 <tr><td><code>initial_battery_charge</code></td><td>Battery charge status at the start of the simulation (as percentage, 0.0-100.0).</td></tr>
+<tr><td><code>PV1_init</code></td><td>State of the input valve at start of simulation. 0 is closed, 65535 is fully open. Default value: 0.</td></tr>
+<tr><td><code>GPIO_init</code></td><td></td></tr>
+<tr><td><code>peep_setting</code></td><td></td></tr>
+<tr><td><code>overpressure_valve_setting</code></td><td></td></tr>
+<tr><td><code>venturi_flow_at_1_psi_drop</code></td><td></td></tr>
+<tr><td><code>PI[1-3]_prom</code></td><td></td></tr>
+</table>
+
+<table>
+<tr><td><b>Conf attribute name</b></td><td><b>Default value</b></td><td><b>Description</b></td></tr>
+<tr><td><code>pflow_capacity</code></td><td></td><td></td></tr>
+<tr><td><code>pflow_lung_k</code></td><td></td><td></td></tr>
+<tr><td><code>pflow_lung_max_capacity</code></td><td></td><td></td></tr>
+<tr><td><code>pflow_in_valve_resistance</code></td><td></td><td></td></tr>
+<tr><td><code>pflow_out_valve_resistance</code></td><td></td><td></td></tr>
+<tr><td><code>pflow_mouth_resistance</code></td><td></td></tr>
 </table>
 
 ## qtl_timelines
