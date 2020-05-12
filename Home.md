@@ -265,7 +265,7 @@ the <code>reqs</code> key. Each element in <code>reqs</code> should contain at l
 key, defined to the name of the attribute to check. The test will fail if the attribute doesn't exist).
 Then one of the following validation tests can be made :
 <table>
-  <tr><td><code>"eq": value</code></td><td>test for attribute value equality</td></tr>
+  <tr><td><code>"eq": value</code></td><td>Test for attribute value equality.</td></tr>
   <tr><td><code>"tolerance" : value</code></td><td>(optional). If this attribute is present the test will be for
                   <code>named attribute == value ± tolerance</code>.</td></tr>
   <tr><td><code>"ge": value</code></td><td>The named attribute value must be greater or equal to <code>value</code>.</td></tr>
@@ -273,4 +273,3 @@ Then one of the following validation tests can be made :
   <tr><td><code>"andon": bitmask</code></td><td> <code>(named attribute & bitmask)</code> must be nonzero (can be used to test the alarm/warning bits).
   <tr><td><code>"andoff": bitmask</code></td><td><code>(named attribute & bitmask)</code> must be zero (can be used to test the alarm/warning bits).</td></tr>
 </table>
-
