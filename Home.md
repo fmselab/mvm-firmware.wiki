@@ -40,7 +40,7 @@ simplified</i>, finite-difference model of the pressure and flow conditions insi
 </table>
 
 ## qtl_timelines
-This section of the config file describes a list of stimuli/waveforms that generate the state of all external sensors for a given scenario (either successful operation or failure). The <code>qtl_timelines</code> is an array of hashes. Each hash <i>must</i> contain a <code>name</code> key, and a few more keys that determine the value and time variation of the named quantity. A list of possible <code>name</code> keys is found in the following table. The complete and authoritative list of supported keys is found in the code (look for any usage of the <code>FW_TEST_qtl_double</code> global object) - this page will be updated on a best effort basis.
+This section of the config file describes a list of stimuli/waveforms that generate the state of all external sensors for a given scenario (either successful operation or failure). The <code>qtl_timelines</code> is an array of hashes. Each hash <i>must</i> contain a <code>name</code> key, and a few more keys that determine the value and time variation of the named quantity (see below). A list of possible <code>name</code> keys is found in the following table. The complete and authoritative list of supported keys is found in the code (look for any usage of the <code>FW_TEST_qtl_double</code> global object) - this page will be updated on a best effort basis.
 
 When <i>&lt;I2C device name&gt;</i> appears in the following table, this can be replaced by the name of one of these configured devices:
 <table>
@@ -66,32 +66,117 @@ configured registers:
 <tr><td>ALARM_RELAY</td><td>Energizes the warning relay for the hospital alert system when non-zero.</td></tr>
 </table>
 
+Note: all values are currently interpreted as double-precision floats (template for other types can be
+instantiated but it wasn't deemed worth for this case). 
 <table>
 <tr><td><b>Key (<code>name</code> attribute)</b></td><td><b>Meaning</b></td></tr>
-<tr><td><code>env_temperature</code></td><td></td></tr>
-<tr><td><code>env_pressure</code></td><td></td></tr>
-<tr><td><code>input_line_pressure</code></td><td></td></tr>
-<tr><td><code>supervisor_pin</code></td><td></td></tr>
-<tr><td><code>o2_concentration</code></td><td></td></tr>
-<tr><td><code>patient_capacity</code></td><td></td></tr>
-<tr><td><code>wall_power</code></td><td></td></tr>
-<tr><td><code>charge_current</code></td><td></td></tr>
-<tr><td><code>discharge_current</code></td><td></td></tr>
-<tr><td><code>voltage_ref</code></td><td></td></tr>
-<tr><td><code>voltage_12v</code></td><td></td></tr>
-<tr><td><code>voltage_5v</code></td><td></td></tr>
-<tr><td><code><i>&lt;I2C device name&gt;</i>_temperature</code></td><td></td></tr>
-<tr><td><code><i>&lt;I2C device name&gt;</i>_enable</code></td><td></td></tr>
-<tr><td><code><i>&lt;I2C device name&gt;</i>_override</code></td><td></td></tr>
-<tr><td><code>in_flow_enable</code></td><td></td></tr>
-<tr><td><code>in_flow_override</code></td><td></td></tr>
-<tr><td><code>venturi_flow_enable</code></td><td></td></tr>
-<tr><td><code>venturi_flow_override</code></td><td></td></tr>
-<tr><td><code><i>&lt;GPIO register&gt;</i>_enable</code></td><td></td></tr>
-<tr><td><code><i>&lt;GPIO register&gt;</i>_override</code></td><td></td></tr>
-<tr><td><code></code></td><td></td></tr>
+<tr><td><code>env_temperature</code></td><td>Environment temperature, expressed in degrees Celsius. Will also be used when no more-specific temperatures are provided for I2C devices, see below.</td></tr>
+<tr><td><code>env_pressure</code></td><td>Environment pressure, expressed in cmH<sub>2</sub>O (standard pressure at sea level is 1034 cmH<sub>2</sub>O).</td></tr>
+<tr><td><code>input_line_pressure</code></td><td>Pressure of the input gas line, expressed in cmH<sub>2</sub>O. Note: an alarm is triggered if this value falls below 3000.</td></tr>
+<tr><td><code>supervisor_pin</code></td><td>Input line pressure as read by the supervisor. Defaults to <code>input_line_pressure</code> if it's not specified.</td></tr>
+<tr><td><code>o2_concentration</code></td><td>O<sub>2</sub> concentration, expressed in percentage (0-100).</td></tr>
+<tr><td><code>patient_capacity</code></td><td>Volume of the patient lungs at a given time, expressed in liters. Used to simulate patient forced breathing.</td></tr>
+<tr><td><code>wall_power</code></td><td>Numeric value interpreted as a boolean. When non-zero the wall power supply is present.</td></tr>
+<tr><td><code>charge_current</code></td><td>Battery charge current when wall power is on (non-physical: percentage of charge per second).</td></tr>
+<tr><td><code>discharge_current</code></td><td>Battery discharge current when wall power is off (non-physical: percentage of discharge per second).</td></tr>
+<tr><td><code>voltage_ref</code></td><td>Actual value of the 2.5 V voltage reference used to measure the other supply voltages. Note: alarms will be triggered if this fluctuates too much.</td></tr>
+<tr><td><code>voltage_12v</code></td><td>Actual voltage on the 12V supply rail.</td></tr>
+<tr><td><code>voltage_5v</code></td><td>Actual voltage on the 5V supply rail.</td></tr>
+<tr><td><code><i>&lt;I2C device name&gt;</i>_temperature</code></td><td>Local temperature (C) at the given I<sup>2</sup>C device. <code>env_temperature</code> will be used if this value is missing.</td></tr>
+<tr><td><code><i>&lt;I2C device name&gt;</i>_enable</code></td><td>Value interpreted as a boolean. When defined and zero, the selected I<sup>2</sup>C device will stop responding/disappear/"break".</td></tr>
+<tr><td><code><i>&lt;I2C device name&gt;</i>_override</code></td><td>Force a pressure reading (in cmH<sub>2</sub>O) for the given I<sup>2</sup>C <i>pressure sensor</i> (undefined for other devices). This allows to specify values outside the 'pflow' model (see above).</td></tr>
+<tr><td><code>in_flow_enable</code></td><td>Value interpreted as a boolean. When defined and zero, the input gas flow meter will stop responding/disappear/"break".</td></tr>
+<tr><td><code>in_flow_override</code></td><td>Force a flow reading (in liters/minute) for the input flow meter. This allows to specify flow values outside the 'pflow' model (see above).</td></tr>
+<tr><td><code>venturi_flow_enable</code></td><td>Value interpreted as a boolean. When defined and zero, the venturi gas flow meter will stop responding/disappear/"break", with similar effects as <code>PI1_enable</code>.</td></tr>
+<tr><td><code>venturi_flow_override</code></td><td>Force a flow reading (in liters/minute) for the Venturi flow meter on the patient mask. This allows to specify flow values outside the 'pflow' model (see above).</td></tr>
+<tr><td><code><i>&lt;GPIO register&gt;</i>_enable</code></td><td>Value interpreted as a boolean. When defined and zero, changing the specified GPIO register will have no effect.</td></tr>
+<tr><td><code><i>&lt;GPIO register&gt;</i>_override</code></td><td>Force definition of the given GPIO register (LED pulled on, output valve stuck open or close, etc.).</td></tr>
 </table>
 
+### qtl timeline waveform definition.
+1. <b>Depth.</b> All waveforms can be specified in "layers" of different <code>depth</code>. <i>Lower</i>
+   depth definitions 
+   will take precedence, in their range of time validity, over higher depth definitions for the same 
+   <code>name</code>.
+2. <b>Time range.</b> All waveforms require a <code>start</code> attribute. This determines when (in 
+   milliseconds since the beginning of the test) the waveform starts being valid. <code>end</code> is the
+   end of validity, always in milliseconds. If a constant <code>value</code> is supplied (see below), 
+   <code>end</code>==<code>start</code> means that the constant value is valid forever.
+3. <b>Repetition.</b> When the <code>repeat</code> attribute is assigned a boolean true value, the waveform
+   id repeated forever. If, in addition to <code>repeat</code>, two timestamps (in milliseconds from
+   simulation starts) are supplied in <code>repeat_start</code> and <code>repeat_end</code>, the waveform
+   will repeat itself and be valid in the [repeat_start, repeat_end] interval.
+4. <b>Value assignment.</b>
+   * The <code>value</code> attribute assigns a constant value to the given <code>name</code>.
+   * The <code>values</code> attribute assigns to <code>name</code> an array of values (one value per 
+     millisecond starting at <code>start</code> - <code>end</code> will be ignored).
+   * If a mathematical expression is assigned to <code>expr</code>, the resulting values will be assigned
+     to <code>name</code> between <code>start</code> and <code>end</code>. Values are tabulated and filled into
+     a constant vector when the config is first loaded. 't' in the expression will evaluate to the current 
+     milliseconds master clock, since the start of the simulation. The math expression is interpreted via
+     the [Exprtk](https://github.com/ArashPartow/exprtk) library. This includes _many_ math and logical
+     operators - see the Github page for extensive documentation. If another <code>name</code> is referred
+     to in <code>expr</code> references will be recursively resolved when the config is loaded. Note that
+     other referenced named waveforms have to be defined in the time range where the waveform is defined:
+     NaN will be returned otherwise.
+   * When the <code>compose</code> attribute is present it is interpreted as an array of names pointing
+     to other (defined) named waveforms. The current waveform will be composed as a concatenation in time
+     of the listed waveforms, each taken between their <code>start</code> and <code>end</code> limits,
+     regardless of any configured repetition. The composed waveform will start at <code>start</code> time,
+     be valid for the length of the composed waveforms (<code>end</code> is ignored), and can be repeated
+     if desired.
+
+###Examples:
+1. Constant values
+   Wall power is always connected, except from second 3 to 8 when it's off (lower <code>depth</code> takes precedence):
+<pre>
+  { "depth": 90, "name": "wall_power",
+    "start": 3000, "end": 8000,
+    "value": 0
+  },
+  { "depth": 100, "name": "wall_power",
+    "start": 0, "end": 0,
+    "value": 1
+  }
+</pre>
+2. Expressions
+   Sinusoidal 50 Hz modulation on the 5V supply line:
+<pre>
+  { "depth": 100, "name": "voltage_5v",
+    "start": 0, "end": 20,
+    "expr": "5. + 0.1*sin(t/20*2*pi)", "repeat": true
+  }
+</pre>
+3. Composition
+   respiratory cycle:
+<pre>
+  { "depth": 100, "name": "breathe_p1",
+    "start": 0, "end": 3000,
+    "value": 0.1
+  },
+  { "depth": 100, "name": "breathe_p2",
+    "start": 0, "end": 500,
+    "expr": "0.1 + ((0.9-0.1)/500.)*t"
+  },
+  { "depth": 100, "name": "breathe_p3",
+    "start": 0, "end": 500,
+    "expr": "0.6 + 0.3*exp(-(t/50.))"
+  },
+  { "depth": 100, "name": "breathe_p4",
+    "start": 0, "end": 1000,
+    "value": 0.6
+  },
+  { "depth": 100, "name": "breathe_p5",
+    "start": 0, "end": 500,
+    "expr": "0.1 + 0.5*exp(-(t/100))"
+  },
+  { "depth": 100, "name": "patient_capacity",
+    "start": 0,
+    "compose": [ "breathe_p1", "breathe_p2", "breathe_p3",
+                 "breathe_p4", "breathe_p5" ],
+    "repeat": true
+  }
+</pre>
 ## command_timeline
 
 ## oracle_checks
