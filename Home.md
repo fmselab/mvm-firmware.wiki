@@ -14,7 +14,7 @@ These can, and in some cases should, be defined at the top level of the configur
 <tr><td><code>ms_scale_factor</code></td><td>1. (Execution in real time)</td><td>Scale factor for the master real-time clock to accelerate automatic tests.</td></tr>
 <tr><td><code>us_wait_per_tick</code></td><td>1000.</td><td>OS wait between state-machine ticks (in microseconds - minimum value). Will be scaled by <code>ms_scale_factor</code>.</td></tr>
 <tr><td><code>end_ms</code></td><td>No default (will stop after 1000000 ticks).</td><td>Duration of the test in (scaled) milliseconds.</td></tr>
-<tr><td><code>end_tick</code></td><td>1000000. (One million).</td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick</code> is reached, whichever comes first. <code>end_tick</code> prevents debugger runs from stopping too early.</td></tr>
+<tr><td><code>end_tick</code></td><td>1000000. (One million).</td><td>Duration of the test in state machine clock ticks. The test will stop when either <code>end_ms</code> or <code>end_tick</code> is reached, whichever comes first. Using only <code>end_tick</code> prevents debugger runs from stopping too early.</td></tr>
 <tr><td><code>start_tick</code></td><td>Zero.</td><td>Optional: set in case the state machine tick count should not start from zero.</td>
 <tr><td><code>initial_battery_charge</code></td><td>100 &perc;.</td><td>Battery charge status at the start of the simulation (as percentage, 0.0-100.0).</td></tr>
 <tr><td><code>PV1_init</code></td><td>Zero (valve closed).</td><td>State of the input valve at start of simulation. 0 is closed, 65535 is fully open.</td></tr>
