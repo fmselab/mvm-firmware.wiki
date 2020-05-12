@@ -63,17 +63,17 @@ This last blob describes a collection of automated tests to be performed on the 
   <tr><td><b><code>buzzer</code></b></td>
       <td>'buzzer' GPIO bit state change. See <code>value</code> attribute.</td></tr>
   <tr><td><b><code>alarm_led</code></b></td>
- alarm_led      | Alarm LED state change
+      <td>Alarm LED state change. See <code>value</code> attribute.</td></tr>
   <tr><td><b><code>alarm_relay</code></b></td>
- alarm_relay    | Alarm relay state change
+      <td>Alarm relay state change. See <code>value</code> attribute.</td></tr>
   <tr><td><b><code>pv1</code></b></td>
- pv1            | New input valve change
+      <td>Input valve opening change. See <code>pv1</code> attribute.</td></tr>
   <tr><td><b><code>pi3</code></b></td>
- ps0            | 'loop' pressure sensor was read
+      <td>The 'loop' pressure sensor was read. See <code>pressure</code> attribute.</td></tr>
   <tr><td><b><code>pi2</code></b></td>
- ps1            | 'patient' pressure sensor was read
+      <td>The 'patient' pressure sensor was read. See <code>pressure</code> attribute.</td></tr>
   <tr><td><b><code>pi1</code></b></td>
- ps2            | 'venturi' differential pressure was read
+      <td>The 'Venturi' differential pressure was read. See <code>pressure</code> attribute.</td></tr>
 </table>
 All events contain, if found in the log, three timestamps:
 <table>
