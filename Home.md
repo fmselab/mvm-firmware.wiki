@@ -256,6 +256,7 @@ GPIO bit events contain a <code>t_value</code> (can be accessed as <code>value</
   requested <code>event</code> type is either lowest or highest. (Say, find the highest reading of PI2 ever: 
   <code>{ "event": "pi2", "max": "t_pressure" }</code>).
 </li>
+<li><b>Value selection.</b> A <code>"select"</code> key pointing to an array of hashes can be added. Each array element has to contain a <code>val</code>key pointing to the name of an event attribute, plus one of the following keys: <code>"eq":value</code>, <code>"ne":value</code>, <code>"ge":value</code>, <code>"le":value</code> requesting the value of the named attribute for events in the chosen interval to be respectively equal, not equal, greater or equal or less or equal to <code>value</code>. 
 <li><b>Forbidden events.</b> If a <code>"never" : true</code> is added the test fails if the given event is found anywhere in the log.
 </li>
 <li><b>Validation of attributes.</b> Once one occurrence of the desired <code>event</code> is selected via the above criteria, multiple checks can be done on the values of its attributes by adding an array of hashes under
@@ -267,7 +268,7 @@ Then one of the following validation tests can be made :
   <tr><td><code>"tolerance" : value</code></td><td>(optional). If this attribute is present the test will be for
                   <code>named attribute == value &plusmn; tolerance</code>.</td></tr>
   <tr><td><code>"ge": value</code></td><td>The named attribute value must be greater or equal to <code>value</code>.</td></tr>
-  <tr><td><code>"ge"/"le": value</code></td><td>The named attribute value must be less or equal to <code>value</code>.</td></tr>
+  <tr><td><code>"le": value</code></td><td>The named attribute value must be less or equal to <code>value</code>.</td></tr>
   <tr><td><code>"andon": bitmask</code></td><td> <code>(named attribute & bitmask)</code> must be nonzero (can be used to test the alarm/warning bits).
   <tr><td><code>"andoff": bitmask</code></td><td><code>(named attribute & bitmask)</code> must be zero (can be used to test the alarm/warning bits).</td></tr>
 </table>
