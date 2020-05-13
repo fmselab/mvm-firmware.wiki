@@ -211,7 +211,7 @@ This last blob describes a collection of automated tests to be performed on the 
               <code>g_ppatient, g_flux, g_o2, g_bpm, g_tidal, g_peep,
                     g_batterypowered, g_batterycharge, g_ppeak,
                     g_tv_insp, g_tv_esp, g_currentvm, g_flow, g_ptarget,
-                    g_psupport, g_run.</code></li>
+                    g_psupport, g_run, g_mode.</code></li>
           </ul>
    </td></tr>
    <tr><td><b><code>valves_closed</code></b></td>
