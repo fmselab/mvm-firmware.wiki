@@ -4,6 +4,7 @@
 These can, and in some cases should, be defined at the top level of the configuration object:
 <table>
 <tr><td><b>Conf attribute name</b></td><td><b>Default value</b><td><b>Description</b></td></tr>
+<tr><td><code>include</code></td><td>No default.</td><td>Assign to a filename to include all definitions from another YAML/JSON file. Definitions from the included file will have lower precedence than the ones in the local file.</td></tr>  
 <tr><td><code>scenario_id</code></td><td>Empty string. (Scenario verification will fail if missing).</td><td>ID of the scenario from the unit test document. E.g. <b><code>NBC_001</code></b></td></tr>
 <tr><td><code>scenario_descr</code></td><td>Empty string.</td><td>Brief text describing the scenario. Possibly the same as in the unit test document.</td></tr>
 <tr><td><code>scenario_ref_req</code></td><td>Empty string.</td><td>Covered requirements from the Software Requirement Specification document (e.g. <code>PCV.1, PCV.2</code>).</td></tr>
@@ -40,7 +41,7 @@ simplified</i>, finite-difference model of the pressure and flow conditions insi
 </table>
 
 ## qtl_timelines
-This section of the config file describes a list of stimuli/waveforms that generate the state of all external sensors for a given scenario (either successful operation or failure). The <code>qtl_timelines</code> is an array of hashes. Each hash <i>must</i> contain a <code>name</code> key, and a few more keys that determine the value and time variation of the named quantity (see below). A list of possible <code>name</code> keys is found in the following table. The complete and authoritative list of supported keys is found in the code (look for any usage of the <code>FW_TEST_qtl_double</code> global object) - this page will be updated on a best effort basis.
+This section of the config file describes a list of stimuli/waveforms that generate the state of all external sensors for a given scenario (either successful operation or failure). The <code>qtl_timelines</code> is an array of hashes. Each hash <i>must</i> contain a <code>name</code> key (or an <code>include</code> key - in that case the <code>qtl_timelines</code> definitions in another YAML/JSON file will be included), and a few more keys that determine the value and time variation of the named quantity (see below). A list of possible <code>name</code> keys is found in the following table. The complete and authoritative list of supported keys is found in the code (look for any usage of the <code>FW_TEST_qtl_double</code> global object) - this page will be updated on a best effort basis.
 
 When <i>&lt;I<sup>2</sup>C&nbsp;device&nbsp;name&gt;</i> appears in the following table, this can be replaced by the name of one of these configured devices:
 <table>
